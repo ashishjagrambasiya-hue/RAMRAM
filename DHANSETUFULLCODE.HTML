@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MyDhanSetu — Fast and Premium Loan Portal</title>
+  <meta name="description" content="Get instant personal loans with MyDhanSetu. Start your financial journey with our fast, secure, and paperless process. Apply online now." />
+  <meta name="keywords" content="instant loan, personal loan, online loan, loan application, loan in India, low CIBIL score loan, MyDhanSetu" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --brand: #4589ff;
+      --brand-2: #74a9f9;
+      --accent: #ffb703; /* New accent color */
+      --ink: #171717;
+      --background: #f4f7ff;
+      --card-bg: #ffffff;
+      --card-border: #e2e8f0;
+      --logo-color: #4589ff;
+    }
+    body {
+      font-family: 'Inter', 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--background);
+      color: var(--ink);
+    }
+    .container {
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.9rem 1.25rem;
+      border-radius: 1rem;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      box-shadow: 0 8px 24px rgba(69, 137, 255, 0.25);
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(69, 137, 255, 0.35);
+    }
+    .button-outline {
+      background: var(--card-bg);
+      color: var(--ink);
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 6px 18px rgba(2, 6, 23, 0.05);
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .button-outline:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(2, 6, 23, 0.1);
+    }
+    .card {
+      border-radius: 1.5rem;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      box-shadow: 0 20px 40px rgba(15, 98, 254, 0.08);
+    }
+    .glass {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(16px) saturate(140%);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--brand);
+      border: 1px solid #c7d2fe;
+      background: #eef2ff;
+    }
+    .tick::before {
+      content: "✔";
+      margin-right: 0.5rem;
+      color: var(--brand);
+    }
+    .shadow-soft {
+      box-shadow: 0 15px 30px rgba(15, 98, 254, 0.18);
+    }
+    .stick-wa {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 60;
+    }
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+    .fade-in.show {
+      opacity: 1;
+      transform: none;
+    }
+    .input {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 1rem;
+      padding: 0.85rem 1rem;
+      outline: none;
+      transition: border 0.2s, box-shadow 0.2s;
+    }
+    .input:focus {
+      border-color: #93c5fd;
+      box-shadow: 0 0 0 6px rgba(69, 137, 255, 0.12);
+    }
+    .error-text {
+      color: #dc2626;
+      font-size: 0.85rem;
+      margin-top: 0.35rem;
+      display: none;
+    }
+    .invalid {
+      border-color: #f87171 !important;
+      box-shadow: 0 0 0 6px rgba(248, 113, 113, 0.12);
+    }
+    .toast {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 70;
+      padding: 12px 14px;
+      border-radius: 0.75rem;
+      display: none;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .toast.show {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .toast.success {
+      background: #eef2ff;
+      color: #1e40af;
+      border: 1px solid #c7d2fe;
+    }
+    .toast.error {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fca5a5;
+    }
+    .marquee {
+      overflow: hidden;
+      position: relative;
+    }
+    .marquee-track {
+      display: flex;
+      animation: marquee-scroll 18s linear infinite;
+      will-change: transform;
+    }
+    .marquee-track:hover {
+        animation-play-state: paused;
+    }
+    .marquee-track div {
+      min-width: 100%;
+    }
+    @keyframes marquee-scroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    .accordion-header {
+      cursor: pointer;
+      user-select: none;
+    }
+    .accordion-header svg {
+      transform: rotate(0deg);
+      transition: transform 0.3s ease;
+    }
+    .accordion-header.open svg {
+      transform: rotate(45deg);
+    }
+    .sr-only:not(:focus) {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border-width: 0;
+    }
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      position: absolute;
+      top: 100%;
+      right: 0;
+      width: 100%;
+      background: white;
+      border-bottom-left-radius: 1rem;
+      border-bottom-right-radius: 1rem;
+      box-shadow: 0 15px 30px rgba(15, 98, 254, 0.1);
+      padding: 1rem 0;
+    }
+    .mobile-menu.open {
+      display: flex;
+    }
+    @media (min-width: 768px) {
+      .mobile-menu {
+        display: none !important;
+      }
+    }
+    .input-wrapper {
+      position: relative;
+    }
+    .validation-icon {
+      position: absolute;
+      right: 1.25rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.25rem;
+      transition: all 0.2s ease-in-out;
+      opacity: 0;
+    }
+    .validation-icon.valid {
+      color: #16a34a; /* Green */
+      opacity: 1;
+    }
+    .validation-icon.invalid {
+      color: #dc2626; /* Red */
+      opacity: 1;
+    }
+    .file-input-wrapper {
+        position: relative;
+        overflow: hidden;
+        display: inline-block;
+        width: 100%;
+    }
+    .file-input-wrapper input[type=file] {
+        position: absolute;
+        left: 0;
+        top: 0;
+        opacity: 0;
+        cursor: pointer;
+        width: 100%;
+        height: 100%;
+    }
+    .file-input-label {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.85rem 1rem;
+        border-radius: 1rem;
+        border: 1px solid #cbd5e1;
+        background-color: white;
+        color: #64748b;
+        cursor: pointer;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .file-input-label:hover {
+        border-color: #93c5fd;
+    }
+    .file-input-label:active {
+        box-shadow: 0 0 0 6px rgba(69, 137, 255, 0.12);
+    }
+    .file-info-text {
+        font-size: 0.875rem;
+        flex-grow: 1;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .file-icon {
+        height: 1.25rem;
+        width: 1.25rem;
+    }
+    .brand-name {
+      font-size: 1.5rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .brand-name .my-text {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      color: var(--brand);
+    }
+    .brand-name .dhansetu-text {
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    /* Mobile-specific adjustments for a better look and feel */
+    @media (max-width: 767px) {
+      .container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+      .brand-name {
+        font-size: 1.25rem;
+      }
+      .hero-section h1 {
+        font-size: 2.5rem;
+      }
+      .hero-section p {
+        font-size: 1rem;
+      }
+      .hero-section .button {
+        width: 100%;
+        font-size: 1rem;
+        padding: 1rem 1.5rem;
+      }
+      .step-card {
+        padding: 1.5rem;
+      }
+      .step-card svg {
+        height: 2.5rem;
+        width: 2.5rem;
+      }
+      .card {
+        padding: 1.5rem;
+      }
+    }
+
+    /* New styles for a more modern and attractive look */
+    .hero-section {
+        background: linear-gradient(135deg, var(--brand-2), var(--brand));
+        color: white;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        position: relative;
+        padding-bottom: 8rem;
+    }
+    .hero-section h1, .hero-section p {
+        color: white;
+        background-image: none;
+        -webkit-background-clip: unset;
+        -webkit-text-fill-color: unset;
+    }
+    .hero-section .chip {
+        color: white;
+        border-color: rgba(255, 255, 255, 0.5);
+        background: rgba(255, 255, 255, 0.2);
+    }
+    .hero-section .tick::before {
+        color: white;
+    }
+    .hero-section .button {
+        background: white;
+        color: var(--brand);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    .hero-section .button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    }
+
+    .testimonial-card {
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 1.5rem;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        padding: 2rem;
+        margin-bottom: 2rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .testimonial-quote {
+        font-style: italic;
+        color: #4b5563;
+        font-size: 1.125rem;
+        line-height: 1.75rem;
+    }
+    .testimonial-author {
+        margin-top: 1rem;
+        font-weight: 600;
+        color: #1f2937;
+    }
+
+    .form-section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .form-section-description {
+      color: #64748b;
+      font-size: 0.9rem;
+    }
+
+    /* Marquee stop/start button */
+    .marquee-controls {
+      position: absolute;
+      top: 50%;
+      right: 10px;
+      transform: translateY(-50%);
+      z-index: 10;
+    }
+    .marquee-controls button {
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid #cbd5e1;
+      border-radius: 50%;
+      width: 3rem;
+      height: 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .marquee-controls button:hover {
+      background: white;
+      box-shadow: 4px 8px rgba(0,0,0,0.15);
+    }
+    .marquee-controls button svg {
+      width: 1.5rem;
+      height: 1.5rem;
+      color: #334155;
+    }
+
+    /* Back to top button */
+    #back-to-top {
+        position: fixed;
+        bottom: 20px;
+        left: 20px;
+        display: none;
+        z-index: 50;
+        background: var(--brand);
+        color: white;
+        border-radius: 50%;
+        width: 48px;
+        height: 48px;
+        display: grid;
+        place-items: center;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        transition: opacity 0.3s ease, transform 0.3s ease;
+        opacity: 0;
+    }
+    #back-to-top.show {
+        display: grid;
+        opacity: 1;
+        transform: translateY(0);
+    }
+    #back-to-top:hover {
+        transform: translateY(-2px);
+    }
+
+    /* Calculator styles */
+    .calculator-section {
+      background: var(--card-bg);
+      border-radius: 1.5rem;
+      border: 1px solid var(--card-border);
+      padding: 2rem;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+      margin-top: 2rem;
+    }
+
+    .calculator-input {
+      width: 100%;
+      padding: 0.75rem;
+      border-radius: 0.5rem;
+      border: 1px solid #e2e8f0;
+    }
+
+    /* Trust section styles */
+    .trust-section {
+        background: white;
+        padding: 2rem 0;
+        border-radius: 1.5rem;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    }
+    .trust-logos {
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        flex-wrap: wrap;
+    }
+    .trust-logos img {
+        height: 48px;
+        object-fit: contain;
+        filter: grayscale(100%);
+        opacity: 0.6;
+        transition: all 0.2s ease;
+    }
+    .trust-logos img:hover {
+        filter: grayscale(0%);
+        opacity: 1;
+    }
+
+    /* Small animation for sections */
+    .section-divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(to right, transparent, #c7d2fe, transparent);
+      margin: 4rem auto;
+      animation: fade-in-line 2s ease-out;
+    }
+    @keyframes fade-in-line {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+  </style>
+</head>
+<body class="selection:bg-indigo-200/60">
+
+  <div id="toast" role="alert" aria-live="assertive" class="toast"></div>
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:p-2 focus:bg-white focus:rounded-lg">Skip to main content</a>
+
+  <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-slate-200">
+    <div class="container mx-auto px-4 py-3 flex items-center gap-4">
+      <a href="#" class="flex items-center gap-2" aria-label="MyDhanSetu Home">
+        <div class="h-10 w-10 rounded-xl bg-[--logo-color] grid place-content-center text-white font-black shadow-soft">M</div>
+        <span class="brand-name">
+          <span class="my-text">My</span>
+          <span class="dhansetu-text">DhanSetu</span>
+        </span>
+      </a>
+      <button id="mobile-menu-button" class="md:hidden ml-auto p-2" aria-expanded="false" aria-controls="main-navigation">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" id="mobile-menu-icon-closed">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+        </svg>
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" id="mobile-menu-icon-open">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+      <nav id="main-navigation" class="ml-auto hidden md:flex items-center gap-6 text-sm" aria-label="Main">
+        <a href="#how-it-works" class="hover:text-indigo-700 transition">How It Works</a>
+        <a href="#emi-calculator" class="hover:text-indigo-700 transition">EMI Calculator</a>
+        <a href="#apply" class="hover:text-indigo-700 transition">Apply Now</a>
+        <a href="#success-stories" class="hover:text-indigo-700 transition">Success Stories</a>
+      </nav>
+      <a href="#apply" class="button text-sm md:flex hidden">Apply Now</a>
+    </div>
+    <div id="mobile-menu" class="mobile-menu md:hidden">
+      <nav class="flex flex-col gap-4 text-center">
+        <a href="#how-it-works" class="hover:text-indigo-700 transition py-2">How It Works</a>
+        <a href="#emi-calculator" class="hover:text-indigo-700 transition py-2">EMI Calculator</a>
+        <a href="#apply" class="hover:text-indigo-700 transition py-2">Apply Now</a>
+        <a href="#success-stories" class="hover:text-indigo-700 transition py-2">Success Stories</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="relative overflow-hidden py-20 hero-section">
+    <div class="container mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
+      <div class="fade-in">
+        <span class="chip mb-4">Apply even with low CIBIL score</span>
+        <h1 class="text-5xl md:text-6xl font-extrabold leading-tight">Your Dreams, Our Support</h1>
+        <p class="mt-6 text-lg leading-relaxed">Start your financial journey with a fast, secure, and transparent loan application process.</p>
+        <ul class="mt-6 grid grid-cols-2 gap-2 text-sm text-slate-100">
+          <li class="tick">Paperless Process</li>
+          <li class="tick">24x7 Application</li>
+          <li class="tick">WhatsApp Support</li>
+          <li class="tick">Data Confidentiality</li>
+        </ul>
+        <div class="mt-10 flex gap-4">
+          <a href="#apply" class="button text-lg">Apply Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main id="main">
+    <section id="how-it-works" class="container mx-auto px-4 py-20">
+      <h2 class="text-4xl font-extrabold mb-10 text-center">How It Works</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="card p-8 fade-in flex flex-col items-center text-center step-card">
+          <div class="h-16 w-16 rounded-full bg-blue-100 grid place-content-center mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c-3.866 0-7 3.134-7 7s3.134 7 7 7 7-3.134 7-7-3.134-7-7-7zM21 16a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </div>
+          <div class="text-indigo-600 font-bold text-lg">1) Submit Details</div>
+          <p class="mt-3 text-slate-600">Securely submit your details to start the application process.</p>
+        </div>
+        <div class="card p-8 fade-in flex flex-col items-center text-center step-card">
+          <div class="h-16 w-16 rounded-full bg-blue-100 grid place-content-center mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h1m4 0h1m-7 4h1m4 0h1M3 6h18a2 2 0 012 2v10a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2z" />
+            </svg>
+          </div>
+          <div class="text-indigo-600 font-bold text-lg">2) Pay ₹199 Processing Fee</div>
+          <p class="mt-3 text-slate-600">Initiate your application process by paying a fee of ₹199 via Razorpay.</p>
+        </div>
+        <div class="card p-8 fade-in flex flex-col items-center text-center step-card">
+          <div class="h-16 w-16 rounded-full bg-blue-100 grid place-content-center mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <div class="text-indigo-600 font-bold text-lg">3) Get Options</div>
+          <p class="mt-3 text-slate-600">Receive certified NBFC app links and next steps.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+    <section id="emi-calculator" class="container mx-auto px-4 py-20">
+      <div class="card p-8 fade-in">
+        <h2 class="text-3xl font-extrabold mb-2 text-center">EMI Calculator</h2>
+        <p class="text-slate-600 mb-6 text-center">Estimate your monthly EMI payments with our simple calculator.</p>
+        <div class="space-y-4">
+          <div>
+            <label for="loan-amount" class="block text-sm font-medium mb-1">Loan Amount (₹)</label>
+            <input type="range" id="loan-amount-range" min="10000" max="500000" value="100000" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer">
+            <div class="flex justify-between text-xs text-slate-500 mt-2"><span>₹10,000</span><span id="loan-amount-value" class="font-bold text-lg text-indigo-600">₹1,00,000</span><span>₹5,00,000</span></div>
+          </div>
+          <div>
+            <label for="interest-rate" class="block text-sm font-medium mb-1">Interest Rate (%) - (Approx.)</label>
+            <input type="range" id="interest-rate-range" min="10" max="36" value="18" step="1" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer">
+            <div class="flex justify-between text-xs text-slate-500 mt-2"><span>10%</span><span id="interest-rate-value" class="font-bold text-lg text-indigo-600">18%</span><span>36%</span></div>
+          </div>
+          <div>
+            <label for="loan-tenure" class="block text-sm font-medium mb-1">Loan Tenure (Months)</label>
+            <input type="range" id="loan-tenure-range" min="6" max="60" value="12" step="6" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer">
+            <div class="flex justify-between text-xs text-slate-500 mt-2"><span>6 Months</span><span id="loan-tenure-value" class="font-bold text-lg text-indigo-600">12 Months</span><span>60 Months</span></div>
+          </div>
+        </div>
+        <div class="mt-8 p-6 bg-blue-50/60 rounded-lg text-center">
+            <h4 class="text-xl font-bold text-indigo-700">Estimated EMI:</h4>
+            <div id="emi-result" class="text-4xl font-extrabold text-indigo-900 mt-2">₹9,168</div>
+        </div>
+      </div>
+    </section>
+    <div class="section-divider"></div>
+    <section id="apply" class="py-20">
+      <div class="container mx-auto px-4">
+        <h2 class="text-4xl font-extrabold mb-10 text-center">Apply Now</h2>
+        <div class="grid md:grid-cols-2 gap-10">
+          <div class="card p-8 fade-in">
+            <h3 class="form-section-title mb-2">Step 1: Understand the Service</h3>
+            <p class="form-section-description">Fee: <b>₹199</b></p>
+            <p class="mt-2 text-sm text-slate-500">
+              This is a non-refundable processing fee for our 'Premium Consultation & Lender Matching' service. It connects you with <b>RBI-registered NBFCs</b> specializing in providing loans to customers with low CIBIL scores.
+            </p>
+            <ul class="mt-4 list-disc list-inside text-sm text-slate-600">
+              <li>Your application will be prioritized and sent to our certified NBFC partners.</li>
+              <li>You will receive premium consultation from loan experts.</li>
+              <li>Our team will review your application and suggest the right loan options.</li>
+            </ul>
+            <p class="text-xs text-slate-500 mt-3">Your payment is secured and encrypted by Razorpay.</p>
+          </div>
+          <div class="card p-8 fade-in">
+            <h3 class="form-section-title mb-2">Step 2: Pay & Complete Application</h3>
+            <p class="form-section-description mb-4">
+              Please fill in your information and submit the ₹199 fee to complete your application process.
+              <a href="#terms-and-privacy" class="underline font-semibold">See refund policy here</a>.
+            </p>
+            <form id="application-form" class="space-y-4" novalidate>
+              <div class="input-wrapper">
+                <label for="full-name" class="block text-sm font-medium mb-1">Full Name</label>
+                <input type="text" id="full-name" name="full-name" placeholder="Full Name" class="input" required aria-describedby="error-name" />
+                <span class="validation-icon" id="name-icon"></span>
+                <div class="error-text" id="error-name">Please enter your full name.</div>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="input-wrapper">
+                  <label for="phone-number" class="block text-sm font-medium mb-1">Phone Number</label>
+                  <input type="tel" id="phone-number" name="phone-number" placeholder="Phone (10 digits)" class="input" required aria-describedby="error-phone" />
+                  <span class="validation-icon" id="phone-icon"></span>
+                  <div class="error-text" id="error-phone">Enter a 10-digit number.</div>
+                </div>
+                <div class="input-wrapper">
+                  <label for="dob" class="block text-sm font-medium mb-1">Date of Birth</label>
+                  <input type="date" id="dob" name="dob" placeholder="Date of Birth" class="input" required aria-describedby="error-dob" max="" />
+                  <span class="validation-icon" id="dob-icon"></span>
+                  <div class="error-text" id="error-dob">You must be over 18 years old.</div>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="input-wrapper">
+                  <label for="state-select" class="block text-sm font-medium mb-1">State</label>
+                  <select id="state-select" name="state-select" class="input" required aria-describedby="error-state">
+                    <option value="">Select State...</option>
+                  </select>
+                  <span class="validation-icon" id="state-icon"></span>
+                  <div class="error-text" id="error-state">Please select a state.</div>
+                </div>
+                <div class="input-wrapper">
+                   <label for="city" class="block text-sm font-medium mb-1">City/District</label>
+                   <input type="text" id="city" name="city" placeholder="Enter City/District" class="input" required aria-describedby="error-city" />
+                   <span class="validation-icon" id="city-icon"></span>
+                   <div class="error-text" id="error-city">Please enter your city.</div>
+                </div>
+              </div>
+              <div class="input-wrapper">
+                <label for="loan-type" class="block text-sm font-medium mb-1">Loan Type</label>
+                <select id="loan-type" name="loan-type" class="input" required aria-describedby="error-type">
+                  <option value="">Select Loan Type…</option>
+                  <option>Personal</option>
+                  <option>Business</option>
+                  <option>Education</option>
+                  <option>Vehicle</option>
+                </select>
+                <span class="validation-icon" id="loantype-icon"></span>
+                <div class="error-text" id="error-type">Please select a loan type.</div>
+              </div>
+              <div>
+                  <label for="document" class="block text-sm font-medium mb-1">Upload Document (Optional)</label>
+                  <div class="file-input-wrapper">
+                      <input type="file" id="document" accept="image/*,application/pdf" aria-label="Upload document" />
+                      <label for="document" class="file-input-label">
+                          <svg class="file-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                          </svg>
+                          <span class="file-info-text" id="file-info">Upload PAN/Aadhaar or supporting documents.</span>
+                          <span id="file-status-icon"></span>
+                          <button type="button" id="clear-file" class="hidden text-sm ml-2 p-1 text-slate-500 hover:text-red-500 rounded-full" aria-label="Remove uploaded file">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                          </button>
+                      </label>
+                  </div>
+                  <p class="text-xs text-slate-500 mt-1">Your documents are securely encrypted and will only be shared with NBFC partners. (Max 5MB)</p>
+                  <img id="preview" alt="Preview of uploaded document" class="mt-3 rounded-lg hidden max-h-40" />
+              </div>
+              <label class="flex items-center gap-2 text-sm">
+                <input id="consent-checkbox" name="consent-checkbox" type="checkbox" class="h-4 w-4 rounded border-slate-300" required>
+                I agree to the <a href="#terms-and-privacy" class="underline">Terms and Privacy</a>.
+              </label>
+              <button type="submit" class="button w-full" id="submit-button">Pay & Submit</button>
+              <div id="form-message" class="text-sm text-green-700 hidden" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <div class="section-divider"></div>
+    <section id="success-stories" class="py-20 bg-blue-50/60">
+      <div class="container mx-auto px-4">
+        <h2 class="text-4xl font-extrabold mb-8 text-center">Our Customers, Our Success</h2>
+        <div class="card p-4 glass relative">
+          <div class="marquee" role="region" aria-label="Customer Success Stories">
+            <div class="marquee-track" id="marquee-track">
+              <div class="text-sm p-4 text-center w-full md:w-1/2 flex-shrink-0">
+                  "Getting a personal loan through MyDhanSetu was so easy. The application process was very straightforward, and I got the funds I needed for my business within a few days." <br/>- Rahul S.
+              </div>
+              <div class="text-sm p-4 text-center w-full md:w-1/2 flex-shrink-0">
+                  "I needed a loan for an urgent medical emergency. MyDhanSetu helped me find the right lender without any hassle." <br/>- Priya K.
+              </div>
+              <div class="text-sm p-4 text-center w-full md:w-1/2 flex-shrink-0">
+                  "I'm so impressed with how quick they are to respond. The WhatsApp support team was very helpful and answered all my questions." <br/>- Amar P.
+              </div>
+              <div class="text-sm p-4 text-center w-full md:w-1/2 flex-shrink-0">
+                  "No paperwork hassle! The entire process was digital and I received my loan with ease." <br/>- Sakshi R.
+              </div>
+            </div>
+          </div>
+          <div class="marquee-controls">
+            <button id="marquee-toggle-button" aria-label="Pause scrolling stories">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                <path id="marquee-toggle-icon" stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25v13.5m-7.5-13.5v13.5" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+    <section id="faq" class="container mx-auto px-4 py-20">
+      <h2 class="text-4xl font-extrabold mb-8 text-center">Frequently Asked Questions (FAQ)</h2>
+      <div class="max-w-3xl mx-auto space-y-4">
+        <div class="card accordion">
+          <button class="accordion-header p-6 w-full flex justify-between items-center font-bold" aria-expanded="false" aria-controls="faq-1-content">
+            Does MyDhanSetu provide loans directly?
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+            </svg>
+          </button>
+          <div id="faq-1-content" class="accordion-content mt-4 text-slate-600 px-6 pb-6" role="region" aria-labelledby="faq-1-header" hidden>
+            No, MyDhanSetu is not a direct lender. We only provide a platform that connects you with RBI-registered NBFC (Non-Banking Financial Company) lenders.
+          </div>
+        </div>
+        <div class="card accordion">
+          <button class="accordion-header p-6 w-full flex justify-between items-center font-bold" aria-expanded="false" aria-controls="faq-2-content">
+            Why is there a ₹199 fee?
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+            </svg>
+          </button>
+          <div id="faq-2-content" class="accordion-content mt-4 text-slate-600 px-6 pb-6" role="region" aria-labelledby="faq-2-header" hidden>
+            The ₹199 fee is for our 'Premium Consultation & Lender Matching' service, which connects you with specialized NBFCs that provide loans to customers with low CIBIL scores.
+          </div>
+        </div>
+        <div class="card accordion">
+          <button class="accordion-header p-6 w-full flex justify-between items-center font-bold" aria-expanded="false" aria-controls="faq-3-content">
+            Is my data safe?
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+            </svg>
+          </button>
+          <div id="faq-3-content" class="accordion-content mt-4 text-slate-600 px-6 pb-6" role="region" aria-labelledby="faq-3-header" hidden>
+            Yes, we handle your data with utmost care. Your data will only be shared with verified NBFC lenders with your consent to process your loan application. All our data transmissions are encrypted via HTTPS.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+    <section id="terms-and-privacy" class="py-20">
+      <div class="container mx-auto px-4">
+        <div class="card p-8">
+          <h2 class="text-3xl font-extrabold mb-6">Important Information: Terms of Service & Privacy</h2>
+          <h3 class="text-xl font-bold mt-6 mb-2">Terms of Service</h3>
+          <ul class="list-disc ml-6 text-slate-600 space-y-2">
+            <li><strong>Eligibility:</strong> Applicants must be at least 18 years of age and Indian citizens. They must have a valid PAN card, Aadhaar card (as proof of address), and an active bank account.</li>
+            <li>MyDhanSetu is not a direct lender. We only provide a platform that connects you with RBI-registered NBFC (Non-Banking Financial Company) lenders.</li>
+            <li><strong>Service Fee:</strong> The ₹199 fee is a non-refundable service charge for using our platform, lender matching, and premium consultation.</li>
+            <li><strong>Refund Policy:</strong> Only any duplicate payments (payments made twice by mistake) will be refunded within 7-10 business days. The service fee is non-refundable.</li>
+            <li>Loan approval is at the sole discretion of the lender. We do not guarantee loan approval.</li>
+            <li>Our goal is to help you find the best possible loan option, but the final decision is always with the lender.</li>
+          </ul>
+          <h3 class="text-xl font-bold mt-6 mb-2">Privacy & Data Usage</h3>
+          <ul class="list-disc ml-6 text-slate-600 space-y-2">
+            <li><strong>Data Security:</strong> We handle the personal and document data you provide with the utmost care. Your privacy is our priority.</li>
+            <li>Your data (name, phone number, date of birth, city, loan type) will only be shared with verified NBFC lenders with your consent to process your loan application.</li>
+            <li>We do not share your data with any third parties for commercial purposes.</li>
+            <li>All our data transmissions are encrypted via HTTPS, which keeps your data secure.</li>
+            <li>We have a strict data protection protocol, and we secure your data in accordance with Indian laws.</li>
+          </ul>
+          <h3 class="text-xl font-bold mt-6 mb-2">Grievance Redressal</h3>
+          <p class="text-slate-600">
+            For any questions or complaints, please contact us: <br>
+            <b>Email:</b> officialmydhansetu@gmail.com <br>
+            <b>Address:</b> Haryana, Bhiwani, 127021 </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <a id="back-to-top" href="#" aria-label="Back to top">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+    </svg>
+  </a>
+
+  <footer class="bg-slate-800 text-white py-10">
+    <div class="container mx-auto px-4 text-center">
+      <div class="flex justify-center items-center gap-2 mb-4">
+        <div class="h-8 w-8 rounded-lg bg-[--logo-color] grid place-content-center text-white font-black">M</div>
+        <span class="font-extrabold text-lg">MyDhanSetu</span>
+      </div>
+      <p class="text-sm text-slate-400">© 2025 MyDhanSetu. All rights reserved.</p>
+      <div class="flex justify-center gap-4 mt-4 text-sm">
+        <a href="#terms-and-privacy" class="hover:underline">Terms of Service</a>
+        <a href="#terms-and-privacy" class="hover:underline">Privacy Policy</a>
+        <a href="#faq" class="hover:underline">FAQ</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const elements = {
+        toast: document.getElementById('toast'),
+        dob: document.getElementById('dob'),
+        applicationForm: document.getElementById('application-form'),
+        fullName: document.getElementById('full-name'),
+        phoneNumber: document.getElementById('phone-number'),
+        stateSelect: document.getElementById('state-select'),
+        cityInput: document.getElementById('city'),
+        loanType: document.getElementById('loan-type'),
+        consentCheckbox: document.getElementById('consent-checkbox'),
+        formMessage: document.getElementById('form-message'),
+        documentInput: document.getElementById('document'),
+        fileInfo: document.getElementById('file-info'),
+        preview: document.getElementById('preview'),
+        accordionHeaders: document.querySelectorAll('.accordion-header'),
+        marqueeTrack: document.getElementById('marquee-track'),
+        mobileMenuButton: document.getElementById('mobile-menu-button'),
+        mobileMenu: document.getElementById('mobile-menu'),
+        fileStatusIcon: document.getElementById('file-status-icon'),
+        clearFileButton: document.getElementById('clear-file'),
+        marqueeToggleButton: document.getElementById('marquee-toggle-button'),
+        marqueeToggleIcon: document.getElementById('marquee-toggle-icon'),
+        mobileMenuIconClosed: document.getElementById('mobile-menu-icon-closed'),
+        mobileMenuIconOpen: document.getElementById('mobile-menu-icon-open'),
+        backToTopButton: document.getElementById('back-to-top'),
+        loanAmountRange: document.getElementById('loan-amount-range'),
+        loanAmountValue: document.getElementById('loan-amount-value'),
+        interestRateRange: document.getElementById('interest-rate-range'),
+        interestRateValue: document.getElementById('interest-rate-value'),
+        loanTenureRange: document.getElementById('loan-tenure-range'),
+        loanTenureValue: document.getElementById('loan-tenure-value'),
+        emiResult: document.getElementById('emi-result'),
+      };
+    
+      elements.dob.max = new Date().toISOString().split("T")[0];
+    
+      const statesOfIndia = [
+        "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh", "Goa", "Gujarat", "Haryana",
+        "Himachal Pradesh", "Jharkhand", "Karnataka", "Kerala", "Madhya Pradesh", "Maharashtra", "Manipur",
+        "Meghalaya", "Mizoram", "Nagaland", "Odisha", "Punjab", "Rajasthan", "Sikkim", "Tamil Nadu",
+        "Telangana", "Tripura", "Uttar Pradesh", "Uttarakhand", "West Bengal", "Andaman and Nicobar Islands",
+        "Chandigarh", "Dadra and Nagar Haveli and Daman and Diu", "Delhi", "Jammu and Kashmir", "Ladakh",
+        "Lakshadweep", "Puducherry"
+      ];
+    
+      function showToast(message, type = 'success') {
+        const t = elements.toast;
+        t.textContent = message;
+        t.className = `toast show ${type}`;
+        t.setAttribute('aria-label', message);
+        setTimeout(() => {
+          t.classList.remove('show');
+        }, 5000);
+      }
+    
+      function setValidationIcon(elementId, isValid) {
+        const iconElement = document.getElementById(`${elementId.replace(/-/g, '')}-icon`);
+        if (!iconElement) return;
+        iconElement.innerHTML = isValid ? '&#10004;' : '&#10006;';
+        iconElement.classList.toggle('valid', isValid);
+        iconElement.classList.toggle('invalid', !isValid);
+        iconElement.setAttribute('aria-label', isValid ? 'Valid' : 'Invalid');
+      }
+
+      function validateInput(element, validationFunction) {
+        const isValid = validationFunction(element.value.trim());
+        const errorElement = document.getElementById(`error-${element.id.replace(/-/g, '')}`);
+        element.classList.toggle('invalid', !isValid);
+        setValidationIcon(element.id, isValid);
+        if (errorElement) {
+          errorElement.style.display = isValid ? 'none' : 'block';
+        }
+        return isValid;
+      }
+      
+      const nameValidation = (val) => val.length > 1;
+      const phoneValidation = (val) => /^\d{10}$/.test(val);
+      const cityValidation = (val) => val.length > 1;
+      const selectValidation = (val) => val !== '';
+      const ageValidation = (val) => {
+        if (!val) return false;
+        const birthDate = new Date(val);
+        const today = new Date();
+        const eighteenYearsAgo = new Date(today.getFullYear() - 18, today.getMonth(), today.getDate());
+        return birthDate <= eighteenYearsAgo;
+      };
+    
+      elements.fullName.addEventListener('input', () => validateInput(elements.fullName, nameValidation));
+      elements.phoneNumber.addEventListener('input', () => validateInput(elements.phoneNumber, phoneValidation));
+      elements.dob.addEventListener('change', () => validateInput(elements.dob, ageValidation));
+      elements.stateSelect.addEventListener('change', () => validateInput(elements.stateSelect, selectValidation));
+      elements.cityInput.addEventListener('input', () => validateInput(elements.cityInput, cityValidation));
+      elements.loanType.addEventListener('change', () => validateInput(elements.loanType, selectValidation));
+    
+      statesOfIndia.forEach(state => {
+        const option = document.createElement('option');
+        option.value = state;
+        option.textContent = state;
+        elements.stateSelect.appendChild(option);
+      });
+    
+      elements.applicationForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        let isFormValid = true;
+        isFormValid = validateInput(elements.fullName, nameValidation) && isFormValid;
+        isFormValid = validateInput(elements.phoneNumber, phoneValidation) && isFormValid;
+        isFormValid = validateInput(elements.dob, ageValidation) && isFormValid;
+        isFormValid = validateInput(elements.stateSelect, selectValidation) && isFormValid;
+        isFormValid = validateInput(elements.cityInput, cityValidation) && isFormValid;
+        isFormValid = validateInput(elements.loanType, selectValidation) && isFormValid;
+        
+        const consent = elements.consentCheckbox.checked;
+        if (!consent) {
+          showToast('Please accept the terms and privacy policy', 'error');
+          isFormValid = false;
+        }
+        
+        if (!isFormValid) {
+          showToast('Please fill in all required fields correctly', 'error');
+          return;
+        }
+        
+        // Mock Razorpay options for demonstration purposes, as a real key is needed for a live payment gateway.
+        const options = {
+          key: 'YOUR_RAZORPAY_TEST_KEY', // Use a real test key for actual testing
+          amount: 19900,
+          currency: 'INR',
+          name: 'MyDhanSetu Processing Fee',
+          description: 'Premium Consultation and Lender Matching Fee',
+          handler: function (response) {
+            showToast('Payment successful! We will contact you shortly.');
+            
+            const formData = {
+              name: elements.fullName.value,
+              phone: elements.phoneNumber.value,
+              dob: elements.dob.value,
+              state: elements.stateSelect.value,
+              city: elements.cityInput.value,
+              loanType: elements.loanType.value,
+              paymentId: response.razorpay_payment_id
+            };
+    
+            console.log('Form and Payment Data Submitted:', formData);
+            
+            elements.formMessage.textContent = 'Submitted! We will contact you shortly.';
+            elements.formMessage.classList.remove('hidden');
+            
+            elements.applicationForm.reset();
+            elements.preview.classList.add('hidden');
+            elements.fileInfo.textContent = 'Upload PAN/Aadhaar or supporting documents.';
+            elements.fileStatusIcon.innerHTML = '';
+            elements.clearFileButton.classList.add('hidden');
+
+            document.querySelectorAll('.validation-icon').forEach(icon => {
+                icon.classList.remove('valid', 'invalid');
+            });
+            document.querySelectorAll('.input').forEach(input => {
+                input.classList.remove('invalid');
+            });
+            setTimeout(() => {elements.formMessage.classList.add('hidden');}, 4000);
+          },
+          prefill: {
+            name: elements.fullName.value || '',
+            contact: elements.phoneNumber.value || ''
+          },
+          theme: {
+            color: '#4589ff'
+          }
+        };
+        
+        const rzp1 = new Razorpay(options);
+        rzp1.on('payment.failed', function (response){
+          showToast('Payment failed: ' + response.error.description, 'error');
+        });
+        rzp1.open();
+      });
+    
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.add('show');
+            observer.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      
+      document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+      
+      elements.documentInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        const fileInfo = elements.fileInfo;
+        const preview = elements.preview;
+        const statusIcon = elements.fileStatusIcon;
+        const clearButton = elements.clearFileButton;
+
+        if (!file) {
+          fileInfo.textContent = 'Upload PAN/Aadhaar or supporting documents.';
+          preview.classList.add('hidden');
+          statusIcon.innerHTML = '';
+          clearButton.classList.add('hidden');
+          return;
+        }
+        
+        if (file.size > 5 * 1024 * 1024) { // 5MB limit
+          showToast('File size is larger than 5MB', 'error');
+          e.target.value = null;
+          fileInfo.textContent = 'File size is too big!';
+          statusIcon.innerHTML = '&#10006;';
+          statusIcon.classList.remove('valid');
+          statusIcon.classList.add('invalid');
+          preview.classList.add('hidden');
+          clearButton.classList.remove('hidden');
+          return;
+        }
+    
+        fileInfo.textContent = `File selected: ${file.name}`;
+        statusIcon.innerHTML = '&#10004;';
+        statusIcon.classList.remove('invalid');
+        statusIcon.classList.add('valid');
+        clearButton.classList.remove('hidden');
+        
+        if (file.type.startsWith('image/')) {
+          const url = URL.createObjectURL(file);
+          preview.src = url;
+          preview.classList.remove('hidden');
+        } else {
+          preview.classList.add('hidden');
+        }
+      });
+
+      elements.clearFileButton.addEventListener('click', () => {
+        elements.documentInput.value = '';
+        elements.fileInfo.textContent = 'Upload PAN/Aadhaar or supporting documents.';
+        elements.preview.classList.add('hidden');
+        elements.fileStatusIcon.innerHTML = '';
+        elements.clearFileButton.classList.add('hidden');
+      });
+      
+      elements.accordionHeaders.forEach(header => {
+        header.addEventListener('click', () => {
+          const content = document.getElementById(header.getAttribute('aria-controls'));
+          const isExpanded = header.getAttribute('aria-expanded') === 'true';
+          
+          elements.accordionHeaders.forEach(otherHeader => {
+            if (otherHeader !== header && otherHeader.getAttribute('aria-expanded') === 'true') {
+              otherHeader.setAttribute('aria-expanded', 'false');
+              otherHeader.classList.remove('open');
+              document.getElementById(otherHeader.getAttribute('aria-controls')).setAttribute('hidden', '');
+            }
+          });
+          
+          header.setAttribute('aria-expanded', !isExpanded);
+          header.classList.toggle('open');
+          content.toggleAttribute('hidden');
+        });
+      });
+      
+      // Marquee functionality with proper cloning for continuous loop
+      const marqueeContent = elements.marqueeTrack.innerHTML;
+      elements.marqueeTrack.innerHTML += marqueeContent;
+      
+      let isMarqueePlaying = true;
+      elements.marqueeToggleButton.addEventListener('click', () => {
+        const track = elements.marqueeTrack;
+        isMarqueePlaying = !isMarqueePlaying;
+        if (isMarqueePlaying) {
+          track.style.animationPlayState = 'running';
+          elements.marqueeToggleButton.setAttribute('aria-label', 'Pause scrolling stories');
+          elements.marqueeToggleIcon.setAttribute('d', 'M15.75 5.25v13.5m-7.5-13.5v13.5');
+        } else {
+          track.style.animationPlayState = 'paused';
+          elements.marqueeToggleButton.setAttribute('aria-label', 'Resume scrolling stories');
+          elements.marqueeToggleIcon.setAttribute('d', 'M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.972l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z');
+        }
+      });
+      
+      elements.mobileMenuButton.addEventListener('click', () => {
+        const isExpanded = elements.mobileMenuButton.getAttribute('aria-expanded') === 'true';
+        elements.mobileMenuButton.setAttribute('aria-expanded', !isExpanded);
+        elements.mobileMenu.classList.toggle('open');
+        elements.mobileMenuIconClosed.classList.toggle('hidden', isExpanded);
+        elements.mobileMenuIconOpen.classList.toggle('hidden', !isExpanded);
+      });
+
+      // Back to top button functionality
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 300) {
+          elements.backToTopButton.classList.add('show');
+        } else {
+          elements.backToTopButton.classList.remove('show');
+        }
+      });
+      elements.backToTopButton.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // EMI Calculator functionality
+      function calculateEMI() {
+        const p = parseFloat(elements.loanAmountRange.value);
+        const r = parseFloat(elements.interestRateRange.value) / 100 / 12;
+        const n = parseFloat(elements.loanTenureRange.value);
+
+        if (p > 0 && r > 0 && n > 0) {
+            const emi = p * r * (Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+            elements.emiResult.textContent = `₹${Math.round(emi).toLocaleString('en-IN')}`;
+        } else {
+            elements.emiResult.textContent = `₹0`;
+        }
+      }
+
+      function updateValues() {
+          elements.loanAmountValue.textContent = `₹${parseInt(elements.loanAmountRange.value).toLocaleString('en-IN')}`;
+          elements.interestRateValue.textContent = `${elements.interestRateRange.value}%`;
+          elements.loanTenureValue.textContent = `${elements.loanTenureRange.value} Months`;
+          calculateEMI();
+      }
+
+      elements.loanAmountRange.addEventListener('input', updateValues);
+      elements.interestRateRange.addEventListener('input', updateValues);
+      elements.loanTenureRange.addEventListener('input', updateValues);
+
+      updateValues(); // Initial calculation
+    });
+  </script>
+</body>
+</html>
